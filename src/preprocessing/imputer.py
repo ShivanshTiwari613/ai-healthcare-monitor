@@ -10,9 +10,8 @@ def impute(df: pd.DataFrame, columns: tuple[str, ...] = FEATURES, max_gap: int =
     """Forward-fill short gaps, then interpolate, then mean-fill any residue."""
     out = df.copy()
     if "patient_id" in out.columns:
-        grouped = out.groupby("patient_id", group_keys=False)
-        out = grouped.apply(lambda g: _impute_group(g, columns, max_gap))
-        return out.reset_index(drop=True)
+        pieces = [_impute_group(g, columns, max_gap) for _, g in out.groupby("patient_id", sort=False)]
+        return pd.concat(pieces, ignore_index=True)
     return _impute_group(out, columns, max_gap)
 
 

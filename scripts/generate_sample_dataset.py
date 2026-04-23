@@ -6,10 +6,13 @@ the schema expected by `src.data.loader` and is suitable for LSTM training.
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.config import DATA_RAW
 from src.data.simulator import VitalsSimulator, default_events

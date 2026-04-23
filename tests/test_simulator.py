@@ -22,10 +22,15 @@ def test_injected_event_marks_labels():
 
 
 def test_values_in_physiological_range():
+    bounds = {
+        "hr": (20, 220), "spo2": (50, 100), "sys_bp": (50, 250),
+        "dia_bp": (30, 150), "temp": (30.0, 43.0), "resp_rate": (4, 60),
+    }
     df = VitalsSimulator(seed=2).to_dataframe(duration=120)
     for f in FEATURES:
         series = df[f].dropna()
-        assert series.between(20, 250).all(), f"{f} went wildly out of range"
+        lo, hi = bounds[f]
+        assert series.between(lo, hi).all(), f"{f} went out of [{lo}, {hi}]"
 
 
 def test_nan_dropouts_occur():

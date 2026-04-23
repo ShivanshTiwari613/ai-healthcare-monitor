@@ -36,7 +36,7 @@ def train_val_split(
     seed: int = 42,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     rng = np.random.default_rng(seed)
-    patients = df["patient_id"].unique()
+    patients = list(df["patient_id"].unique())
     rng.shuffle(patients)
     n_val = max(1, int(len(patients) * val_frac))
     val_ids = set(patients[:n_val])
